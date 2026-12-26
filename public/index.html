@@ -45,10 +45,24 @@
   </div>
   <p class="setup-note">To try the three subjects inside Mission Control, run <strong>Start Preview.cmd</strong> from the extracted folder. Shared sign-in and progress need Firebase setup.</p>
 </section>
-<form id="login" class="panel" hidden>
-<h1>Sign in to Mission Control</h1>
-  <button type="submit">Continue with Google</button>
+<form id="login" class="panel" aria-labelledby="login-title" hidden>
+  <div class="login-heading">
+    <h1 id="login-title">Sign in</h1>
+    <p id="login-description" class="muted">Use your account to open Mission Control.</p>
+  </div>
+  <div id="google-option">
+    <button id="google-submit" class="login-google" type="button" disabled>Continue with Google</button>
+    <p class="login-divider">or use email</p>
+  </div>
+  <label>Email <input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+  <label id="password-row">Password <input name="password" type="password" autocomplete="current-password" required></label>
+  <div id="login-options">
+    <button id="login-forgot" class="login-link" type="button" disabled>Forgot password?</button>
+  </div>
+  <button id="email-submit" class="login-primary" type="submit" disabled>Sign in</button>
+  <button id="login-back" class="login-link" type="button" hidden>Back to sign in</button>
   <p id="login-status" class="muted" role="status"></p>
+  <div class="login-footer"><button id="login-create" class="login-link" type="button" disabled>Create account</button></div>
 </form>
 <section id="dashboard" hidden>
   <div class="hero">

@@ -64,3 +64,20 @@ input{background:var(--field,var(--card));color:var(--ink);border-color:var(--li
 #mascot-message{position:absolute;z-index:3;top:calc(100% + 5px);left:0;width:max-content;max-width:min(74vw,275px);border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:7px 10px;box-shadow:var(--shadow)}
 @keyframes mascot-hop{0%,100%{transform:translateY(0)}42%{transform:translateY(-5px) rotate(-5deg)}}
 @media(prefers-reduced-motion:no-preference){.mascot-hop{animation:mascot-hop .36s ease}}
+body:has(#login:not([hidden])) .theme-control{display:none}
+#login{max-width:440px;padding:clamp(20px,5vw,34px);gap:13px;box-shadow:var(--shadow);margin:0 auto}
+.login-heading{display:grid;gap:5px;margin-bottom:5px}
+#login h1{font-size:clamp(26px,5vw,35px)}
+#login label{font-weight:600}
+#login input{width:100%}
+#login button:disabled{cursor:wait;opacity:.7}
+.login-google,.login-primary{width:100%}
+.login-primary{background:#0a7a5c;border-color:#0a7a5c;color:#fff}
+.login-primary:hover{background:#08674e;color:#fff}
+.login-divider{display:flex;align-items:center;gap:10px;font-size:.85em;color:var(--muted);margin-top:12px}
+.login-divider::before,.login-divider::after{content:"";height:1px;flex:1;background:var(--line)}
+#login .login-link{background:transparent;border:0;color:var(--accent);padding:2px 0;justify-content:flex-start;font-size:.83em;text-decoration:underline}
+#login-options{display:flex;justify-content:flex-end;margin-top:-9px}
+.login-footer{border-top:1px solid var(--line);text-align:center}
+#login:has(#login-back:not([hidden])) .login-footer{display:none}
+#login-status:empty{display:none}

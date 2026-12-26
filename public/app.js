@@ -3,7 +3,7 @@ import {mergeProgress} from "./merge.mjs";
 import {bindNavigation} from "./navigation.js";
 import {bindTheme} from "./theme.js";
 import {bindMascot} from "./mascot.js";
-import {connectGoogle} from "./google-login.js";
+import {connectAccount} from "./account-login.js";
 
 const subjects = [
   {id:"islamic", name:"Islamic Studies", icon:"📖", color:"var(--mint)", folder:"islamic-studies", key:"noorquest.v2"},
@@ -262,7 +262,7 @@ async function start() {
     }
   }
   date.addEventListener("change",renderReport);
-  connectGoogle(auth,authApi,async user => {
+  connectAccount(auth,authApi,async user => {
     account = undefined;
     generation++;
     const attempt = generation;
@@ -316,7 +316,7 @@ async function start() {
     } catch {
       if (attempt === generation) status("Account access could not be verified. Check your connection.");
     }
-  });
+  },flush);
 }
 
 const localPreview = ["127.0.0.1","localhost"].includes(location.hostname)
