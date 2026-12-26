@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7ed">
+<title>Hamdaan’s Mission Control</title>
+<link rel="stylesheet" href="mission.css">
+</head>
+<body>
+<header id="top-bar">
+  <div class="header-inner">
+    <a id="brand" class="brand" href="./"><span aria-hidden="true">✦</span> Mission Control</a>
+    <nav id="subject-nav" aria-label="Learning areas" hidden>
+      <button id="home" type="button">Home</button>
+    </nav>
+    <button id="logout" type="button" hidden>Sign out</button>
+  </div>
+</header>
+<main>
+<p id="status" class="muted" role="status"></p>
+<section id="setup">
+  <div class="hero"><h1>What shall we learn, Hamdaan?</h1><p>Choose a subject to get started.</p></div>
+  <div class="worlds" aria-label="Current learning sites">
+    <a class="world" href="https://gemvera1.github.io/Islamic-Studies/"><span class="world-heading"><span class="icon" aria-hidden="true">📖</span><strong>Islamic Studies</strong></span><span class="launch-arrow" aria-hidden="true">›</span></a>
+    <a class="world" href="https://gemvera1.github.io/Urdu/"><span class="world-heading"><span class="icon" aria-hidden="true">🌱</span><strong>Urdu</strong></span><span class="launch-arrow" aria-hidden="true">›</span></a>
+    <a class="world" href="https://gemvera1.github.io/wonderlab/"><span class="world-heading"><span class="icon" aria-hidden="true">🔬</span><strong>WonderLab</strong></span><span class="launch-arrow" aria-hidden="true">›</span></a>
+  </div>
+  <p class="setup-note">To try the three subjects inside Mission Control, run <strong>Start Preview.cmd</strong> from the extracted folder. Shared sign-in and progress need Firebase setup.</p>
+</section>
+<form id="login" class="panel" hidden>
+  <h1>Sign in</h1>
+  <label>Email<input name="email" type="email" autocomplete="username" required></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <button type="submit">Sign in</button>
+</form>
+<section id="dashboard" hidden>
+  <div class="hero">
+    <h1 id="launchTitle">What shall we learn, Hamdaan?</h1>
+    <p id="learner-prompt">Choose a subject to get started.</p>
+    <button id="continue" type="button" hidden>Continue learning →</button>
+  </div>
+  <div class="worlds" id="worlds"></div>
+  <section class="panel" id="parent-report" hidden>
+    <label class="date-picker">Choose a day <input id="reportDay" type="date"></label>
+    <div id="report" aria-live="polite"></div>
+    <p class="muted">Completed activities show what he practised. Quiz and recall results show what he demonstrated in the app.</p>
+  </section>
+</section>
+<section id="lesson" hidden>
+  <iframe id="subject-frame" title="Learning area" allow="autoplay; fullscreen"></iframe>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

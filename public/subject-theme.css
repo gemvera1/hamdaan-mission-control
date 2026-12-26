@@ -1,0 +1,20 @@
+html,html[data-theme]{
+  color-scheme:light;
+  --page:#f7f7ed!important;--card:#fffef7!important;--soft:#e5efe2!important;
+  --soft2:#dce9dd!important;--soft3:#d0e0d3!important;--line:#d8e2d4!important;
+  --ink:#19382d!important;--ink2:#345648!important;--ink3:#4d675a!important;
+  --acc:#226347!important;--acc2:#1e563f!important;--accsoft:#e5efe2!important
+}
+html body{background:#f7f7ed!important;background-image:none!important;color:#19382d;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+html body>header{background:#fffef7!important;border-color:#d8e2d4!important;box-shadow:none!important}
+html body h1,html body h2,html body h3,html body .kid-title,html body .font-display{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.025em}
+html body [dir="rtl"],html body .urdu-text{letter-spacing:normal}
+html body .urdu-text{font-family:"Noto Nastaliq Urdu",serif}
+html body .hero-gradient{background:#226347}
+html body #themeBtn{display:none!important}
+html body :focus-visible{outline:3px solid #b87915;outline-offset:2px}
+/* Mission Control already identifies the active subject in its navigation. */
+html body>header #brand,
+html body>header #brandHomeBtn,
+html body>header .subject-brand{display:none!important}
+html body>header .stats-bar{margin-inline-start:auto}

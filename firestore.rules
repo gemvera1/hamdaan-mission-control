@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function member() {
+      return get(/databases/$(database)/documents/members/$(request.auth.uid)).data;
+    }
+    function role(household, name) {
+      return request.auth != null && member().household == household && member().role == name;
+    }
+    function subject(id) {
+      return id in ['islamic', 'urdu', 'science'];
+    }
+    match /members/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+    match /households/{household}/progress/{id} {
+      allow get: if subject(id) && role(household, 'learner');
+      allow create, update: if subject(id) && role(household, 'learner')
+        && request.resource.data.keys().hasOnly(['snapshot', 'route'])
+        && request.resource.data.snapshot is string
+        && request.resource.data.snapshot.size() < 850000
+        && request.resource.data.route is string
+        && request.resource.data.route.size() < 500;
+    }
+    match /households/{household}/activity/{day}/subjects/{id} {
+      allow get: if subject(id) && day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && (role(household, 'parent') || role(household, 'learner'));
+      allow create, update: if subject(id) && day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && role(household, 'learner')
+        && request.resource.data.keys().hasOnly(['events'])
+        && request.resource.data.events is map
+        && request.resource.data.events.size() <= 1000;
+    }
+  }
+}
