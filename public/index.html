@@ -10,7 +10,7 @@
 <body>
 <header id="top-bar">
   <div class="header-inner">
-    <a id="brand" class="brand" href="./"><span aria-hidden="true"><img id="selected-mascot" src="islamic-studies/img/brand/logo-mark.webp" alt="" width="28" height="28"></span> Mission Control</a>
+    <div class="brand-group"><button id="mascot-tap" type="button" aria-label="Talk to your mascot"><img id="selected-mascot" src="islamic-studies/img/mascot/happy.webp" alt="" width="36" height="36"></button><a id="brand" class="brand" href="./">Mission Control</a><span id="mascot-message" role="status" hidden></span></div>
     <nav id="subject-nav" aria-label="Learning areas" hidden>
       <button id="home" type="button">Home</button>
     </nav>
@@ -40,6 +40,7 @@
   <div class="worlds" aria-label="Current learning sites">
     <a class="world" href="https://gemvera1.github.io/Islamic-Studies/"><span class="world-heading"><span class="icon" aria-hidden="true">📖</span><strong>Islamic Studies</strong></span><span class="launch-arrow" aria-hidden="true">›</span></a>
     <a class="world" href="https://gemvera1.github.io/Urdu/"><span class="world-heading"><span class="icon" aria-hidden="true">🌱</span><strong>Urdu</strong></span><span class="launch-arrow" aria-hidden="true">›</span></a>
+    <a class="world" href="math-explorer/"><span class="world-heading"><span class="icon" aria-hidden="true">➕</span><strong>Math Explorer</strong></span><span class="launch-arrow" aria-hidden="true">›</span></a>
     <a class="world" href="https://gemvera1.github.io/wonderlab/"><span class="world-heading"><span class="icon" aria-hidden="true">🔬</span><strong>WonderLab</strong></span><span class="launch-arrow" aria-hidden="true">›</span></a>
   </div>
   <p class="setup-note">To try the three subjects inside Mission Control, run <strong>Start Preview.cmd</strong> from the extracted folder. Shared sign-in and progress need Firebase setup.</p>

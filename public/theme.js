@@ -23,6 +23,23 @@ html[data-mission-theme] body[data-mission-subject="urdu"] :is(.shelf .row,.ch-c
 html[data-mission-theme] body[data-mission-subject="urdu"] :is(.shelf progress,progress){
   accent-color:rgb(var(--acc));
 }
+html[data-mission-theme] body[data-mission-subject="math"]{
+  background:var(--page);color:var(--ink);
+}
+html[data-mission-theme] body[data-mission-subject="math"] :is(.card,.sheet,button,input){
+  background:var(--card);color:var(--ink);border-color:var(--line);
+}
+html[data-mission-theme] body[data-mission-subject="math"] :is(button.primary,button.on){
+  color:white;background:var(--mission-fill);
+}
+html[data-mission-theme] body[data-mission-subject="math"] button:not(.primary):hover{
+  background:var(--soft);
+}
+html[data-mission-theme] body[data-mission-subject="math"] .card{
+  border-top-color:var(--mission-accent);box-shadow:none;
+}
+html[data-mission-theme] body[data-mission-subject="math"] .good{color:var(--mission-accent)}
+html[data-mission-theme] body[data-mission-subject="math"] .bad{color:var(--mission-warn)}
 html[data-mission-theme] body[data-mission-subject="science"]{
   background:var(--page);color:var(--ink);
 }
@@ -81,12 +98,12 @@ export function bindTheme(frame) {
         root.dataset.theme = choice;
         if (p.dark) root.dataset.mode = "dark";
         else delete root.dataset.mode;
-        if (id === "science") {
+        if (id === "science" || id === "math") {
           root.dataset.theme = choice;
           tokens(root,{
             page:p.page,card:p.card,soft:p.soft,soft2:p.raised,soft3:p.line,line:p.line,
             ink:p.ink,ink2:p.muted,ink3:p.muted,"mission-accent":p.accent,
-            "mission-fill":p.fill,"mission-deep":p.dark?"#0b4736":p.fill,"mission-wash":p.wash
+            "mission-fill":p.fill,"mission-warn":p.dark?"#ffb8a8":"#a12824","mission-deep":p.dark?"#0b4736":p.fill,"mission-wash":p.wash
           });
         }
         if (id === "islamic") {

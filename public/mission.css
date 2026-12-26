@@ -57,3 +57,10 @@ input{background:var(--field,var(--card));color:var(--ink);border-color:var(--li
   .theme-control{margin-inline-start:0}
   .mascot-control{margin-inline-start:0}
 }
+@media(min-width:701px){.worlds{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.brand-group{display:flex;position:relative;align-items:center;gap:8px}
+#mascot-tap{width:44px;height:44px;padding:3px;background:var(--accent-soft);border-color:var(--line)}
+#mascot-tap img{object-fit:contain;width:36px;height:36px}
+#mascot-message{position:absolute;z-index:3;top:calc(100% + 5px);left:0;width:max-content;max-width:min(74vw,275px);border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:7px 10px;box-shadow:var(--shadow)}
+@keyframes mascot-hop{0%,100%{transform:translateY(0)}42%{transform:translateY(-5px) rotate(-5deg)}}
+@media(prefers-reduced-motion:no-preference){.mascot-hop{animation:mascot-hop .36s ease}}

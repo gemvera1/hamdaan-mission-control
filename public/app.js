@@ -8,6 +8,7 @@ import {connectGoogle} from "./google-login.js";
 const subjects = [
   {id:"islamic", name:"Islamic Studies", icon:"📖", color:"var(--mint)", folder:"islamic-studies", key:"noorquest.v2"},
   {id:"urdu", name:"Urdu", icon:"🌱", color:"var(--pink)", folder:"urdu", key:"wordgarden_urdu_v11"},
+  {id:"math", name:"Math Explorer", icon:"➕", color:"var(--accent)", folder:"math-explorer", key:"g3_math_explorer_stats_v1"},
   {id:"science", name:"WonderLab", icon:"🔬", color:"var(--yellow)", folder:"wonderlab", key:"wonderlab_g3_science_state_v1"}
 ];
 const get = id => document.getElementById(id);
