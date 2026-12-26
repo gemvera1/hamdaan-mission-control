@@ -1,6 +1,7 @@
 import {firebaseConfig} from "./firebase-config.js";
 import {mergeProgress} from "./merge.mjs";
 import {bindNavigation} from "./navigation.js";
+import {bindTheme} from "./theme.js";
 
 const subjects = [
   {id:"islamic", name:"Islamic Studies", icon:"📖", color:"var(--mint)", folder:"islamic-studies", key:"noorquest.v2"},
@@ -26,6 +27,7 @@ const date = get("reportDay");
 date.value = date.max = localDay();
 
 async function start() {
+  const theme = bindTheme(frame);
   if (!firebaseConfig.projectId || !firebaseConfig.apiKey) {
     return;
   }
@@ -203,6 +205,7 @@ async function start() {
       localStorage.setItem(subject.key,JSON.stringify({...state,...localOnly}));
       clearTrackedEvents(subject.id);
       frame.title = subject.name;
+      theme.show(subject.id);
       frame.src = "./" + subject.folder + "/" + (route.startsWith("#") ? route : "");
       dashboard.hidden = true;
       lesson.hidden = false;
@@ -216,6 +219,7 @@ async function start() {
   function showHome() {
     generation++;
     subjectOpen = undefined;
+    theme.show();
     frame.removeAttribute("src");
     lesson.hidden = true;
     dashboard.hidden = false;
@@ -286,6 +290,7 @@ async function start() {
     get("worlds").replaceChildren();
     dashboard.hidden = true;
     lesson.hidden = true;
+    theme.show();
     frame.removeAttribute("src");
     subjectOpen = undefined;
     navigation.show();

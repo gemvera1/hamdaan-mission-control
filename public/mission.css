@@ -45,3 +45,7 @@ body:has(#lesson:not([hidden])) #status:not(:empty){margin:0;padding:4px 20px;ba
 @media(max-width:700px){.worlds{grid-template-columns:1fr;gap:8px}.world{min-height:62px}.header-inner{padding-inline:12px}main{padding-inline:14px}nav button{padding-inline:7px}}
 
 .brand span img{width:28px;height:28px;object-fit:contain}.world .icon{background:var(--accent-soft)}
+.theme-control{display:inline-flex;align-items:center;gap:7px;font-size:.91rem;font-weight:700;margin-inline-start:auto}
+.theme-control select{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:6px;font:inherit}
+input{background:var(--field,var(--card));color:var(--ink);border-color:var(--line)}
+@media(max-width:700px){nav{order:3;width:100%;gap:0}nav button{font-size:.88rem}}

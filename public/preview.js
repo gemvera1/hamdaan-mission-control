@@ -1,8 +1,10 @@
 import {bindNavigation} from "./navigation.js";
+import {bindTheme} from "./theme.js";
 
 export function startPreview(subjects) {
   const get = id => document.getElementById(id);
   const frame = get("subject-frame");
+  const theme = bindTheme(frame);
   const title = get("launchTitle");
   const status = get("status");
   const report = get("parent-report");
@@ -24,6 +26,7 @@ export function startPreview(subjects) {
     save(subject.id);
     const route = localStorage.getItem("mission.preview.route." + subject.id) || "";
     frame.title = subject.name;
+    theme.show(subject.id);
     frame.src = "./" + subject.folder + "/" + (route.startsWith("#") ? route : "");
     get("dashboard").hidden = true;
     get("lesson").hidden = false;
@@ -33,6 +36,7 @@ export function startPreview(subjects) {
   }
   function home() {
     active = undefined;
+    theme.show();
     frame.removeAttribute("src");
     get("lesson").hidden = true;
     get("dashboard").hidden = false;
