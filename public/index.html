@@ -10,7 +10,7 @@
 <body>
 <header id="top-bar">
   <div class="header-inner">
-    <a id="brand" class="brand" href="./"><span aria-hidden="true"><img src="islamic-studies/img/brand/logo-mark.webp" alt="" width="28" height="28"></span> Mission Control</a>
+    <a id="brand" class="brand" href="./"><span aria-hidden="true"><img id="selected-mascot" src="islamic-studies/img/brand/logo-mark.webp" alt="" width="28" height="28"></span> Mission Control</a>
     <nav id="subject-nav" aria-label="Learning areas" hidden>
       <button id="home" type="button">Home</button>
     </nav>
@@ -22,6 +22,12 @@
         <option value="dusk">Dusk</option>
         <option value="forest">Forest</option>
         <option value="midnight">Midnight</option>
+      </select>
+    </label>
+    <label class="theme-control mascot-control" for="mission-mascot">Mascot
+      <select id="mission-mascot">
+        <option value="red">Red lantern</option>
+        <option value="green">Green plant</option>
       </select>
     </label>
     <button id="logout" type="button" hidden>Sign out</button>
@@ -39,10 +45,9 @@
   <p class="setup-note">To try the three subjects inside Mission Control, run <strong>Start Preview.cmd</strong> from the extracted folder. Shared sign-in and progress need Firebase setup.</p>
 </section>
 <form id="login" class="panel" hidden>
-  <h1>Sign in</h1>
-  <label>Email<input name="email" type="email" autocomplete="username" required></label>
-  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-  <button type="submit">Sign in</button>
+<h1>Sign in to Mission Control</h1>
+  <button type="submit">Continue with Google</button>
+  <p id="login-status" class="muted" role="status"></p>
 </form>
 <section id="dashboard" hidden>
   <div class="hero">

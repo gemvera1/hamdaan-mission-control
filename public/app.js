@@ -2,6 +2,8 @@ import {firebaseConfig} from "./firebase-config.js";
 import {mergeProgress} from "./merge.mjs";
 import {bindNavigation} from "./navigation.js";
 import {bindTheme} from "./theme.js";
+import {bindMascot} from "./mascot.js";
+import {connectGoogle} from "./google-login.js";
 
 const subjects = [
   {id:"islamic", name:"Islamic Studies", icon:"📖", color:"var(--mint)", folder:"islamic-studies", key:"noorquest.v2"},
@@ -23,6 +25,7 @@ const login = get("login");
 const dashboard = get("dashboard");
 const lesson = get("lesson");
 const frame = get("subject-frame");
+bindMascot(frame,{red:"islamic-studies/img/mascot/happy.webp",green:"urdu/img/happy.webp"});
 const date = get("reportDay");
 date.value = date.max = localDay();
 
@@ -258,29 +261,7 @@ async function start() {
     }
   }
   date.addEventListener("change",renderReport);
-  login.addEventListener("submit",async event => {
-    event.preventDefault();
-    const submit = login.querySelector("button");
-    submit.disabled = true;
-    try {
-      status("Signing in…");
-      await authApi.signInWithEmailAndPassword(auth,login.elements.email.value.trim(),login.elements.password.value);
-      login.reset();
-    } catch {
-      status("Sign-in failed. Check the email, password, and internet connection.");
-    } finally {
-      submit.disabled = false;
-    }
-  });
-  get("logout").addEventListener("click",async () => {
-    try {
-      await flush();
-      await authApi.signOut(auth);
-    } catch {
-      status("Sign-out could not finish. Try again.");
-    }
-  });
-  authApi.onAuthStateChanged(auth,async user => {
+  connectGoogle(auth,authApi,async user => {
     account = undefined;
     generation++;
     const attempt = generation;
