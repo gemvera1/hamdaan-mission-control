@@ -81,3 +81,6 @@ body:has(#login:not([hidden])) .theme-control{display:none}
 .login-footer{border-top:1px solid var(--line);text-align:center}
 #login:has(#login-back:not([hidden])) .login-footer{display:none}
 #login-status:empty{display:none}
+.progress-totals{padding:8px 12px;background:var(--soft);border-radius:10px}
+.activity-group h4{font-size:.9em;margin:10px 0 4px;color:var(--muted)}
+.activity-group h3{margin-bottom:6px}

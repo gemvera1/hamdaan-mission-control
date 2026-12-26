@@ -1,5 +1,6 @@
 import {bindNavigation} from "./navigation.js";
 import {bindTheme} from "./theme.js";
+import {progressSection} from "./progress-view.js";
 
 export function startPreview(subjects) {
   const get = id => document.getElementById(id);
@@ -44,7 +45,7 @@ export function startPreview(subjects) {
     title.textContent = "What shall we learn, Hamdaan?";
     get("learner-prompt").hidden = false;
     get("worlds").hidden = false;
-    toggle.textContent = "Parent view";
+    toggle.textContent = "Learning progress";
     const last = subjects.find(subject => subject.id === localStorage.getItem("mission.preview.last"));
     get("continue").hidden = !last;
     if (last) get("continue").onclick = () => open(last);
@@ -52,7 +53,7 @@ export function startPreview(subjects) {
     navigation.show();
   }
   function showReport() {
-    title.textContent = "Hamdaan’s learning activity";
+    title.textContent = "Hamdaan’s learning progress";
     get("learner-prompt").hidden = true;
     get("continue").hidden = true;
     get("worlds").hidden = true;
@@ -63,25 +64,9 @@ export function startPreview(subjects) {
   function renderReport() {
     const results = get("report");
     results.replaceChildren();
-    for (const subject of subjects) {
-      const section = document.createElement("section");
-      section.className = "activity-group";
-      const heading = document.createElement("h3");
-      heading.textContent = subject.name;
-      section.append(heading);
-      const events = Object.values(JSON.parse(localStorage.getItem(
-        "mission-control.activity." + subject.id + "." + get("reportDay").value
-      ) || "{}"));
-      const list = document.createElement(events.length ? "ul" : "p");
-      if (!events.length) list.textContent = "No activity saved for this day.";
-      for (const event of events.sort((a,b) => b.at-a.at)) {
-        const row = document.createElement("li");
-        row.textContent = event.topic + " · " + event.result;
-        list.append(row);
-      }
-      section.append(list);
-      results.append(section);
-    }
+    const day = get("reportDay").value;
+    if (!day) return;
+    results.append(...subjects.map(subject => progressSection(subject,day)));
   }
   for (const [index,subject] of subjects.entries()) {
     const link = get("setup").querySelectorAll("a.world")[index].cloneNode(true);

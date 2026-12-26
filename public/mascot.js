@@ -4,25 +4,48 @@ html[data-mission-mascot] img[src*="img/mascot/"],
 html[data-mission-mascot] .buddy img,
 html[data-mission-mascot] .hero-buddy {content:var(--mission-mascot);object-fit:contain}
 html[data-mission-mascot] #sparky>svg{display:none}
-html[data-mission-mascot] #sparky::before{
-  content:"";width:72px;height:72px;flex:none;
-  background:var(--mission-mascot) center/contain no-repeat;
+html[data-mission-mascot] #sparky .mission-sparky{
+  pointer-events:auto;cursor:pointer;flex:none;width:112px;height:112px;
+  border:0;padding:0;background:transparent;color:inherit;
+}
+html[data-mission-mascot] #sparky .mission-sparky img{
+  display:block;width:100%;height:100%;object-fit:contain;
+  content:var(--mission-mascot);
   filter:drop-shadow(0 4px 6px rgba(0,0,0,.18));
-  animation:floaty 2.6s ease-in-out infinite;
+}
+html[data-mission-mascot] #buddy:not([hidden]){display:flex!important;transform:none!important}
+html[data-mission-mascot] body #buddy #buddyImg{
+  width:128px!important;height:128px!important;pointer-events:auto;cursor:pointer;
+}
+@media(max-width:640px){
+  html[data-mission-mascot] body #buddy #buddyImg{width:92px!important;height:92px!important}
+  html[data-mission-mascot] #sparky .mission-sparky{width:92px;height:92px}
 }
 `;
-const poses = ["happy","reading","thinking","proud","party","wow","calm","sleepy"];
-const gestures = [
-  ["reading","Let’s read the next question together."],
-  ["thinking","Take your time. What could you try?"],
-  ["proud","Show me something you figured out!"],
-  ["party","A little celebration for showing up!"]
-];
+const looks = {
+  red:["reading","thinking","proud","party","wow","calm","sleepy","curious","happy"],
+  green:["reading","thinking","proud","party","wow","calm","sleepy","curious","happy",
+    "strong","yum","pro","write","angry","no","zombie","crash","puzzled","forgive","hiding",
+    "nervous","shades","crossed","tongue","dance","jump","confused","sad","dizzy","tease","smirk",
+    "beggar","pro2","master","legend"].filter(pose => pose !== "curious")
+};
+const alternates = {
+  curious:"thinking",strong:"proud",pro:"proud",pro2:"proud",master:"party",legend:"party",
+  jump:"party",dance:"party",shades:"proud",crossed:"proud",forgive:"calm",write:"reading",
+  zombie:"sleepy",sad:"thinking",nervous:"thinking",hiding:"thinking",puzzled:"thinking",
+  confused:"thinking",no:"thinking",angry:"thinking",dizzy:"wow",crash:"wow",yum:"happy",
+  tongue:"wow",tease:"curious",smirk:"curious",beggar:"curious"
+};
+const words = {
+  reading:"Let’s read the next question together.",
+  thinking:"Take your time. What could you try?",
+  proud:"Show me something you figured out!",
+  party:"A little celebration for showing up!",
+  wow:"What a discovery!", calm:"A moment to breathe.", sleepy:"Time for a little stretch?",
+  curious:"I wonder what we’ll find next.", happy:"I’m glad you’re here."
+};
 function moodOf(image) {
-  const name = image?.getAttribute("src")?.split("/").pop()?.split(".")[0];
-  if (poses.includes(name)) return name;
-  return ({strong:"proud",pro:"proud",master:"party",legend:"party",jump:"party",dance:"party",
-    hiding:"thinking",puzzled:"thinking",nervous:"thinking",sad:"thinking",forgive:"calm"})[name];
+  return image?.getAttribute("src")?.split("/").pop()?.split(".")[0];
 }
 export function bindMascot(frame, assets) {
   const selector = document.getElementById("mission-mascot");
@@ -45,7 +68,8 @@ export function bindMascot(frame, assets) {
     return new URL(assets[selector.value].replace(/happy\.webp$/,pose+".webp"),location.href).href;
   }
   function pose(next, message = "") {
-    mood = poses.includes(next) ? next : "happy";
+    const available = looks[selector.value];
+    mood = available.includes(next) ? next : alternates[next] || "happy";
     image.src = art(mood);
     image.onerror = () => {
       image.onerror = null;
@@ -63,6 +87,37 @@ export function bindMascot(frame, assets) {
     clearTimeout(timer);
     timer = setTimeout(() => {bubble.hidden = true;},3200);
   }
+  function tap() {
+    const options = looks[selector.value];
+    const next = options[turn++ % options.length];
+    pose(next,words[next] || next.charAt(0).toUpperCase() + next.slice(1) + "!");
+  }
+  function wireNative(doc) {
+    const lantern = doc.getElementById("buddyImg");
+    if (lantern && !lantern.dataset.missionTap) {
+      lantern.dataset.missionTap = "true";
+      lantern.setAttribute("role","button");
+      lantern.tabIndex = 0;
+      lantern.setAttribute("aria-label","Show another mascot expression");
+      lantern.onclick = event => {event.stopPropagation();tap();};
+      lantern.onkeydown = event => {
+        if (["Enter"," "].includes(event.key)) {event.preventDefault();tap();}
+      };
+    }
+    const sparky = doc.getElementById("sparky");
+    if (sparky && !sparky.querySelector(".mission-sparky")) {
+      const button = doc.createElement("button");
+      button.type = "button";
+      button.className = "mission-sparky";
+      button.setAttribute("aria-label","Show another mascot expression");
+      const avatar = doc.createElement("img");
+      avatar.alt = "";
+      avatar.src = art("happy");
+      button.append(avatar);
+      button.onclick = tap;
+      sparky.prepend(button);
+    }
+  }
   function connect() {
     observer?.disconnect();
     currentDoc = null;
@@ -77,12 +132,14 @@ export function bindMascot(frame, assets) {
         doc.head.append(style);
       }
       doc.addEventListener("mission:mascot",event => pose(event.detail));
+      wireNative(doc);
       observer = new MutationObserver(records => {
+        wireNative(doc);
         for (const record of records) {
           const node = record.target.nodeType === 1 ? record.target : record.target.parentElement;
           if (node?.matches("#buddyImg,.buddy img,.hero-buddy") && record.attributeName === "src") {
             const reaction = moodOf(node);
-            if (reaction) pose(reaction);
+            if (looks.red.includes(reaction) || looks.green.includes(reaction)) pose(reaction);
           }
           if (node?.closest("#sparkyBubble")) {
             const response = node.textContent || "";
@@ -96,9 +153,10 @@ export function bindMascot(frame, assets) {
   }
   selector.addEventListener("change",() => {
     try { localStorage.setItem(key,selector.value); } catch {}
+    turn = 0;
     pose("happy");
   });
-  talk.addEventListener("click",() => pose(...gestures[turn++ % gestures.length]));
+  talk.addEventListener("click",tap);
   frame.addEventListener("load",connect);
   pose("happy");
 }
